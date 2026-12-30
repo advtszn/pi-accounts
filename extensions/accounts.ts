@@ -21,7 +21,7 @@
  *   /switch remove <provider-id>
  */
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { getAgentDir } from "@earendil-works/pi-coding-agent";
+import { getAgentDir, getPackageDir } from "@earendil-works/pi-coding-agent";
 import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -45,11 +45,12 @@ const writeAccounts = (accounts: Account[]) => writeFileSync(CONFIG, `${JSON.str
 /** Providers with a login of their own in auth.json (read directly: no ctx while loading). */
 const storedLogins = (): Set<string> => new Set(Object.keys(readJson(join(AGENT, "auth.json")) ?? {}));
 
-/** pi's own package dir (pi-coding-agent). */
+/**
+ * pi's own package dir (pi-coding-agent). getPackageDir() is right in every process that loads
+ * this extension, including subagent runners whose argv[1] isn't pi.
+ */
 function piDir(): string {
-	let dir = dirname(realpathSync(process.argv[1]));
-	while (dir !== dirname(dir) && !existsSync(join(dir, "package.json"))) dir = dirname(dir);
-	return dir;
+	return realpathSync(getPackageDir());
 }
 
 /** pi's own pi-ai package dir: beside pi-coding-agent (flat install) or inside it (nested). */
