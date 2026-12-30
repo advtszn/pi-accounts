@@ -1,0 +1,13 @@
+{
+  "name": "@advtszn/pi-accounts",
+  "version": "0.1.0",
+  "description": "Several logins per provider in pi, switched per session with /switch. MCP servers can follow the session's account.",
+  "type": "module",
+  "keywords": ["pi", "pi-package", "pi-extension", "accounts", "login", "switch"],
+  "author": "advtszn",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/advtszn/pi-accounts.git" },
+  "files": ["extensions", "README.md", "LICENSE"],
+  "pi": { "extensions": ["./extensions/accounts.ts", "./extensions/account-mcp.ts"] },
+  "peerDependencies": { "@earendil-works/pi-coding-agent": ">=1.12.0" }
+}
